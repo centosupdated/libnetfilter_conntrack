@@ -1,10 +1,13 @@
 Name:           libnetfilter_conntrack
-Version:        1.0.8
-Release:        4%{?dist}
+Version:        1.0.9
+Release:        1%{?dist}
 Summary:        Netfilter conntrack userspace library
 License:        GPLv2+
 URL:            http://netfilter.org
 Source0:        http://netfilter.org/projects/libnetfilter_conntrack/files/%{name}-%{version}.tar.bz2
+
+Patch01:        0001-conntrack-fix-build-with-kernel-5.15-and-musl.patch
+Patch02:        0002-expect-conntrack-Avoid-spurious-covscan-overrun-warn.patch
 
 BuildRequires:  gcc
 BuildRequires:  kernel-headers
@@ -51,6 +54,14 @@ find $RPM_BUILD_ROOT -type f -name "*.la" -delete
 %{_includedir}/libnetfilter_conntrack/*.h
 
 %changelog
+* Thu Dec 08 2022 Phil Sutter <psutter@redhat.com> - 1.0.9-1
+- expect/conntrack: Avoid spurious covscan overrun warning
+- conntrack: fix build with kernel 5.15 and musl
+- New version 1.0.9
+
+* Wed Dec 07 2022 Phil Sutter <psutter@redhat.com> - 1.0.8-5
+- conntrack: don't cancel nest on unknown layer 4 protocols
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 1.0.8-4
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
